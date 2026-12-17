@@ -9,15 +9,13 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, labeled]
     branches:
-      - main
-      - next/*
-
+      ["main", "next/*", "macarm-base"]
 env:
   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "true"
 
 jobs:
   matrix:
-    runs-on: ubuntu-latest
+    runs-on: t5aws-linux
     outputs:
       node_version: ${{ steps.set_matrix.outputs.node_version }}
       rust_toolchain: ${{ steps.set_matrix.outputs.rust_toolchain }}
@@ -42,7 +40,7 @@ jobs:
 
   build:
     needs: matrix
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ (matrix.os == 'macos-latest') && 't5aws-xcode27' || 't5aws-no-runner' }}
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
