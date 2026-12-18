@@ -4,7 +4,7 @@ on:
   push:
     # Prevent duplicate runs of this workflow on our own internal PRs.
     branches:
-      - main
+      - "t5aws-run-151816521644-80c00041d9264457a794"
       - next/*
   pull_request:
     types: [opened, synchronize, reopened, labeled]
@@ -17,7 +17,7 @@ env:
 
 jobs:
   matrix:
-    runs-on: ubuntu-latest
+    runs-on: "t5host-80c00041d9264457a794-1"
     outputs:
       node_version: ${{ steps.set_matrix.outputs.node_version }}
       rust_toolchain: ${{ steps.set_matrix.outputs.rust_toolchain }}
@@ -42,7 +42,7 @@ jobs:
 
   build:
     needs: matrix
-    runs-on: ${{ matrix.os }}
+    runs-on: "${{ (matrix['node-version'] == '22.x' && matrix['os'] == 'macos-latest' && matrix['rust-toolchain'] == 'nightly') && 't5host-80c00041d9264457a794-0' || 't5host-80c00041d9264457a794-parked' }}"
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]

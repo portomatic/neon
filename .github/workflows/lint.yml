@@ -16,7 +16,7 @@ env:
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: "t5host-80c00041d9264457a794-parked"
 
     strategy:
       matrix:
