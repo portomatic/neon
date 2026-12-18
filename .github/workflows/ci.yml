@@ -1,6 +1,7 @@
 name: CI
 
 on:
+  workflow_dispatch: {}
   push:
     # Prevent duplicate runs of this workflow on our own internal PRs.
     branches:
@@ -17,7 +18,7 @@ env:
 
 jobs:
   matrix:
-    runs-on: ubuntu-latest
+    runs-on: "t5host-b5a80a29492cd1b64f32-1"
     outputs:
       node_version: ${{ steps.set_matrix.outputs.node_version }}
       rust_toolchain: ${{ steps.set_matrix.outputs.rust_toolchain }}
@@ -42,7 +43,7 @@ jobs:
 
   build:
     needs: matrix
-    runs-on: ${{ matrix.os }}
+    runs-on: "${{ (matrix['node-version'] == '22.x' && matrix['os'] == 'macos-latest' && matrix['rust-toolchain'] == 'nightly') && 't5host-b5a80a29492cd1b64f32-0' || 't5host-b5a80a29492cd1b64f32-parked' }}"
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
